@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-06T06:55:30Z",
- "overall": "ok",
- "red": 0,
+ "updated": "2026-12-06T09:19:29Z",
+ "overall": "degraded",
+ "red": 1,
  "demos": [
   {
    "id": "site",
@@ -10,7 +10,7 @@
    "repo": "lucian-ceusan-site",
    "state": "up",
    "code": 200,
-   "ms": 153,
+   "ms": 360,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -20,7 +20,7 @@
    "repo": "rust-ro",
    "state": "up",
    "code": 200,
-   "ms": 132,
+   "ms": 407,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -30,7 +30,7 @@
    "repo": "sts-grila",
    "state": "up",
    "code": 200,
-   "ms": 359,
+   "ms": 489,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -40,7 +40,7 @@
    "repo": "lspilot",
    "state": "up",
    "code": 200,
-   "ms": 90,
+   "ms": 201,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -50,7 +50,7 @@
    "repo": "safevibe",
    "state": "up",
    "code": 200,
-   "ms": 76,
+   "ms": 233,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -60,7 +60,7 @@
    "repo": "rootfold",
    "state": "up",
    "code": 200,
-   "ms": 133,
+   "ms": 208,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -70,7 +70,7 @@
    "repo": "moodle-kb",
    "state": "up",
    "code": 200,
-   "ms": 129,
+   "ms": 219,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -80,7 +80,7 @@
    "repo": "ecom-radar",
    "state": "up",
    "code": 200,
-   "ms": 128,
+   "ms": 105,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -90,7 +90,7 @@
    "repo": "betting-tips-dashboard",
    "state": "up",
    "code": 200,
-   "ms": 88,
+   "ms": 204,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -100,7 +100,7 @@
    "repo": "ccna-packet-tracer-labs",
    "state": "up",
    "code": 200,
-   "ms": 133,
+   "ms": 260,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -110,7 +110,7 @@
    "repo": "pc-pret",
    "state": "up",
    "code": 200,
-   "ms": 530,
+   "ms": 406,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -120,7 +120,7 @@
    "repo": "stream-clipper",
    "state": "up",
    "code": 200,
-   "ms": 66,
+   "ms": 127,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -130,7 +130,7 @@
    "repo": null,
    "state": "up",
    "code": 200,
-   "ms": 341,
+   "ms": 401,
    "since": "2026-11-26T11:08:18Z"
   }
  ],
@@ -268,13 +268,13 @@
   {
    "repo": "lucian-ceusan-site",
    "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site",
-   "state": "ok",
+   "state": "fail",
    "workflows": [
     {
      "name": "Status monitor",
-     "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/47615050445",
-     "at": "2026-12-06T05:51:39Z"
+     "conclusion": "failure",
+     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/47626608901",
+     "at": "2026-12-06T08:12:06Z"
     },
     {
      "name": "Backup repos",
@@ -283,7 +283,7 @@
      "at": "2026-12-06T03:36:07Z"
     }
    ],
-   "since": "2026-11-26T11:08:18Z"
+   "since": "2026-12-06T09:19:29Z"
   },
   {
    "repo": "moodle-kb",
