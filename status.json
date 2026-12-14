@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:12:51Z",
+ "updated": "2026-12-14T23:06:52Z",
  "overall": "ok",
  "red": 0,
  "demos": [
@@ -10,7 +10,7 @@
    "repo": "lucian-ceusan-site",
    "state": "up",
    "code": 200,
-   "ms": 372,
+   "ms": 355,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -20,7 +20,7 @@
    "repo": "rust-ro",
    "state": "up",
    "code": 200,
-   "ms": 108,
+   "ms": 387,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -30,7 +30,7 @@
    "repo": "sts-grila",
    "state": "up",
    "code": 200,
-   "ms": 444,
+   "ms": 471,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -40,7 +40,7 @@
    "repo": "lspilot",
    "state": "up",
    "code": 200,
-   "ms": 215,
+   "ms": 296,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -50,7 +50,7 @@
    "repo": "safevibe",
    "state": "up",
    "code": 200,
-   "ms": 312,
+   "ms": 186,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -60,7 +60,7 @@
    "repo": "rootfold",
    "state": "up",
    "code": 200,
-   "ms": 391,
+   "ms": 172,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -70,7 +70,7 @@
    "repo": "moodle-kb",
    "state": "up",
    "code": 200,
-   "ms": 392,
+   "ms": 179,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -80,7 +80,7 @@
    "repo": "ecom-radar",
    "state": "up",
    "code": 200,
-   "ms": 119,
+   "ms": 286,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -90,7 +90,7 @@
    "repo": "betting-tips-dashboard",
    "state": "up",
    "code": 200,
-   "ms": 193,
+   "ms": 176,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -100,7 +100,7 @@
    "repo": "ccna-packet-tracer-labs",
    "state": "up",
    "code": 200,
-   "ms": 204,
+   "ms": 174,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -110,7 +110,7 @@
    "repo": "pc-pret",
    "state": "up",
    "code": 200,
-   "ms": 698,
+   "ms": 159,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -120,7 +120,7 @@
    "repo": "stream-clipper",
    "state": "up",
    "code": 200,
-   "ms": 119,
+   "ms": 136,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -130,7 +130,7 @@
    "repo": null,
    "state": "up",
    "code": 200,
-   "ms": 780,
+   "ms": 425,
    "since": "2026-11-26T11:08:18Z"
   }
  ],
@@ -143,8 +143,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/betting-tips-dashboard/actions/runs/47765693557",
-     "at": "2026-12-07T06:41:04Z"
+     "url": "https://github.com/LucianCeusanRo/betting-tips-dashboard/actions/runs/49234740456",
+     "at": "2026-12-14T07:23:19Z"
     },
     {
      "name": "CI",
@@ -169,8 +169,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/ccna-packet-tracer-labs/actions/runs/47765895148",
-     "at": "2026-12-07T06:42:36Z"
+     "url": "https://github.com/LucianCeusanRo/ccna-packet-tracer-labs/actions/runs/49234877030",
+     "at": "2026-12-14T07:24:17Z"
     },
     {
      "name": "CodeQL Setup",
@@ -195,8 +195,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/ecom-radar/actions/runs/47765895953",
-     "at": "2026-12-07T06:42:38Z"
+     "url": "https://github.com/LucianCeusanRo/ecom-radar/actions/runs/49234883666",
+     "at": "2026-12-14T07:24:19Z"
     },
     {
      "name": "CodeQL Setup",
@@ -221,8 +221,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/facturabot/actions/runs/47765933363",
-     "at": "2026-12-07T06:42:52Z"
+     "url": "https://github.com/LucianCeusanRo/facturabot/actions/runs/49234937859",
+     "at": "2026-12-14T07:24:44Z"
     },
     {
      "name": "CI",
@@ -241,8 +241,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/lspilot/actions/runs/47766141952",
-     "at": "2026-12-07T06:44:37Z"
+     "url": "https://github.com/LucianCeusanRo/lspilot/actions/runs/49235057644",
+     "at": "2026-12-14T07:25:32Z"
     },
     {
      "name": "CodeQL Setup",
@@ -265,10 +265,16 @@
    "state": "ok",
    "workflows": [
     {
+     "name": "Quality",
+     "conclusion": "success",
+     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/49234937227",
+     "at": "2026-12-14T07:24:52Z"
+    },
+    {
      "name": "Status monitor",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/49119323631",
-     "at": "2026-12-13T14:06:59Z"
+     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/49217679291",
+     "at": "2026-12-14T05:13:13Z"
     },
     {
      "name": "Backup repos",
@@ -287,8 +293,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/moodle-kb/actions/runs/47766015984",
-     "at": "2026-12-07T06:43:28Z"
+     "url": "https://github.com/LucianCeusanRo/moodle-kb/actions/runs/49235018032",
+     "at": "2026-12-14T07:25:18Z"
     },
     {
      "name": "CodeQL Setup",
@@ -313,20 +319,14 @@
     {
      "name": "Snapshot and deploy",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/49076511641",
-     "at": "2026-12-13T06:43:55Z"
+     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/49392748708",
+     "at": "2026-12-14T21:20:52Z"
     },
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/47765595524",
-     "at": "2026-12-07T06:40:23Z"
-    },
-    {
-     "name": "CodeQL Setup",
-     "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/45808738856",
-     "at": "2026-11-26T11:15:19Z"
+     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/49234476731",
+     "at": "2026-12-14T07:21:29Z"
     }
    ],
    "since": "2026-11-26T11:08:18Z"
@@ -339,8 +339,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/rootfold/actions/runs/47765440621",
-     "at": "2026-12-07T06:39:14Z"
+     "url": "https://github.com/LucianCeusanRo/rootfold/actions/runs/49234442013",
+     "at": "2026-12-14T07:21:10Z"
     },
     {
      "name": "CI",
@@ -365,8 +365,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/rust-ro/actions/runs/47765958681",
-     "at": "2026-12-07T06:43:05Z"
+     "url": "https://github.com/LucianCeusanRo/rust-ro/actions/runs/49234944588",
+     "at": "2026-12-14T07:24:45Z"
     },
     {
      "name": "CodeQL Setup",
@@ -391,8 +391,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/safevibe/actions/runs/47765655682",
-     "at": "2026-12-07T06:40:45Z"
+     "url": "https://github.com/LucianCeusanRo/safevibe/actions/runs/49234653185",
+     "at": "2026-12-14T07:22:42Z"
     },
     {
      "name": "CI",
@@ -417,8 +417,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/stream-clipper/actions/runs/47765882067",
-     "at": "2026-12-07T06:42:27Z"
+     "url": "https://github.com/LucianCeusanRo/stream-clipper/actions/runs/49234821694",
+     "at": "2026-12-14T07:23:57Z"
     },
     {
      "name": "Build Windows launcher",
@@ -449,8 +449,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/sts-grila/actions/runs/47765810753",
-     "at": "2026-12-07T06:42:04Z"
+     "url": "https://github.com/LucianCeusanRo/sts-grila/actions/runs/49234771640",
+     "at": "2026-12-14T07:23:34Z"
     },
     {
      "name": "CI",
@@ -475,8 +475,8 @@
     {
      "name": "Quality",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/zbir-cliping/actions/runs/47765672731",
-     "at": "2026-12-07T06:40:53Z"
+     "url": "https://github.com/LucianCeusanRo/zbir-cliping/actions/runs/49234684113",
+     "at": "2026-12-14T07:22:53Z"
     },
     {
      "name": "CI",
