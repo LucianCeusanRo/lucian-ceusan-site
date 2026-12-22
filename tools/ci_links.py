@@ -23,6 +23,8 @@ REQUIRED = [
     "vercel.json",
     "og.png",
     "status.html",
+    "tutoriale.html",
+    "tutoriale/roblox-ai.html",
     "status.js",
     "status.json",
     "tools/status_targets.json",

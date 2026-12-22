@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ro" data-lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roblox cu AI: de la zero la primul joc publicat | Lucian Ceușan</title>
+<meta name="description" content="Ghid în română: Roblox Studio, Assistant și MCP, hartă, scripturi Luau, publicare și cum funcționează banii (DevEx, Creator Rewards) din surse oficiale, cu mini-proiect testat.">
+<meta name="author" content="Lucian Ceușan">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lucian-ceusan.vercel.app/tutoriale/roblox-ai">
+<meta property="og:type" content="article"><meta property="og:title" content="Roblox cu AI: de la zero la primul joc publicat | Lucian Ceușan"><meta property="og:description" content="Ghid în română: Roblox Studio, Assistant și MCP, hartă, scripturi Luau, publicare și cum funcționează banii (DevEx, Creator Rewards) din surse oficiale, cu mini-proiect testat."><meta property="og:url" content="https://lucian-ceusan.vercel.app/tutoriale/roblox-ai"><meta property="og:image" content="https://lucian-ceusan.vercel.app/og.png">
+<style>
+:root{--bg:#0a0b0d;--card:#13161b;--line:#1f232a;--line2:#2b3039;--tx:#eef0f3;--tx2:#c9ced6;--mu:#98a0ac;--ac:#7cc4ff;--ok:#3ddc97;--bad:#ff6b6b;--warn:#f5c26b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html[data-lang=en] .ro{display:none!important}html[data-lang=ro] .en{display:none!important}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:14px;height:60px;max-width:1040px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-weight:700}.brand .mk{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7cc4ff,#3b82f6);color:#06101c;font-size:13px}
+.menu{margin-left:auto}.menu ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;color:var(--mu);font-size:14px;padding:7px 10px;border-radius:9px}.menu a:hover{color:var(--tx);background:rgba(255,255,255,.05);text-decoration:none}.menu a[aria-current=page]{color:var(--tx);background:rgba(124,196,255,.12);box-shadow:inset 0 0 0 1px rgba(124,196,255,.25)}
+.lang button{background:none;border:1px solid var(--line2);color:var(--mu);padding:4px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}.lang button[aria-pressed=true]{color:var(--tx);border-color:var(--ac)}
+.burger{display:none;background:none;border:1px solid var(--line2);border-radius:9px;width:40px;height:36px;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:4px}.burger span{display:block;width:18px;height:2px;background:var(--tx);border-radius:2px}
+@media(max-width:760px){.burger{display:flex;margin-left:auto}.lang{order:3}.menu{position:fixed;top:60px;left:0;right:0;background:#0a0b0d;border-bottom:1px solid var(--line);padding:10px 20px 18px;display:none;margin:0}.menu.open{display:block}.menu ul{flex-direction:column}.menu a{font-size:18px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0}}
+.hero{padding:44px 0 10px}.kick{color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 14px}
+.lead{color:var(--tx2);font-size:18px}
+.meta{color:var(--mu);font-size:13.5px;margin:14px 0 0}
+.box{border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:16px 18px;margin:22px 0}.box.warn{border-color:rgba(245,194,107,.5)}.box.ok{border-color:rgba(61,220,151,.4)}.box h3,.box h4{margin:0 0 6px;font-size:15px}.box p{margin:6px 0}
+.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:28px}@media(max-width:640px){.toc ol{columns:1}}.toc li{margin:3px 0}
+section{margin:46px 0}h2{font-size:26px;margin:0 0 12px;line-height:1.25}h3{font-size:19px;margin:26px 0 8px}
+p,li{color:var(--tx2)}li{margin:4px 0}code{background:#171b22;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em;color:#d7e8ff}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+pre{background:#0e1116;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;margin:12px 0}pre code{background:none;border:0;padding:0;color:#dfe6ef}
+.cap{font-size:12.5px;color:var(--mu);margin:-4px 0 12px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top}th{background:#161a21;color:var(--tx)}td{color:var(--tx2)}
+.tw{overflow-x:auto}
+figure{margin:16px 0}figure svg{width:100%;height:auto;background:#0e1116;border:1px solid var(--line2);border-radius:12px}figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}
+.src{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line2);font-size:13.5px}.src h4{margin:0 0 4px;color:var(--mu);font-weight:600}.src ul{margin:0;padding-left:18px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:38px;margin:10px 0}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:rgba(124,196,255,.14);border:1px solid rgba(124,196,255,.35);color:var(--ac);display:grid;place-items:center;font-size:13px;font-weight:700}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:20px 0}.card{display:block;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:18px;color:var(--tx)}.card:hover{border-color:var(--ac);text-decoration:none}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;font-size:14.5px;color:var(--mu)}.tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--mu);margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 50px;color:var(--mu);font-size:14px}footer a{color:var(--mu)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-999px">Skip</a>
+<header class="nav"><div class="navin">
+<a href="/" class="brand" aria-label="Lucian Ceușan"><span class="mk">LC</span><span>Lucian Ceușan</span></a>
+<nav id="menu" class="menu" aria-label="Primary"><ul>
+<li><a href="/"><span class="en">Home</span><span class="ro" lang="ro">Acasă</span></a></li>
+<li><a href="/#projects"><span class="en">Projects</span><span class="ro" lang="ro">Proiecte</span></a></li>
+<li><a href="/tutoriale"><span class="en">Tutorials</span><span class="ro" lang="ro">Tutoriale</span></a></li>
+<li><a href="https://github.com/LucianCeusanRo" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/lucian-ceusan-7a9179210" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="/#contact">Contact</a></li></ul></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button> <button type="button" data-lang="ro" aria-pressed="true">RO</button></div>
+<button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+<main id="main"><div class="wrap">
+<div class="hero">
+<div class="kick"><span class="en">Tutorials · Roblox with AI</span><span class="ro" lang="ro">Tutoriale · Roblox cu AI</span></div>
+<h1><span class="en">Roblox with AI: build, publish and (maybe) earn from your first game</span><span class="ro" lang="ro">Roblox cu AI: de la zero la primul joc publicat. Ce spune documentația oficială și ce nu îți promite nimeni</span></h1>
+<p class="lead ro" lang="ro">Ghid complet în română: instalezi Roblox Studio, folosești Assistant și MCP ca să scrii cod Luau mai repede, faci o hartă, legi scripturile, publici jocul și afli exact cum funcționează banii (DevEx, Creator Rewards). Fără promisiuni de milioane — majoritatea jocurilor nu câștigă mult, iar documentația oficială nu garantează venituri.</p>
+<p class="lead en">A full guide (Romanian for now): install Roblox Studio, use Assistant and MCP to write Luau faster, build a map, wire up scripts, publish, and see how the money really works. No promises of riches. The full text below is in Romanian; this English box is a summary, and every claim links to an official Roblox page.</p>
+<p class="meta"><span class="en">Facts checked against official Roblox pages on 22.12.2026 (Europe/Bucharest). Roblox changes rules often; re-check before relying on a number.</span><span class="ro" lang="ro">Fapte verificate în paginile oficiale Roblox pe 22.12.2026 (ora României). Roblox schimbă regulile des — reverifică orice cifră înainte să te bazezi pe ea.</span></p>
+</div>
+
+<div class="box warn ro" lang="ro"><h3>Cinstit de la început</h3>
+<p>Autorul e începător și a construit ghidul din documentația oficială, cu ajutor de la AI. <strong>Partea de logică pură a codului exemplu (CoinLogic) am testat-o cu Luau CLI: 5 teste trec.</strong> Scripturile care folosesc obiecte Roblox (monede, DataStore, UI) <strong>nu au fost rulate în Roblox Studio de mine</strong>; au fost verificate doar sintactic. Le rulezi tu în Studio cu pașii de la secțiunea 8. Nu am capturi reale din Studio (nu am Studio pe serverul unde am scris ghidul), deci am pus diagrame, marcate ca atare.</p></div>
+
+<div class="box toc ro" lang="ro"><h3>Cuprins</h3><ol>
+<li><a href="#s1">Ce e Roblox Studio și ce îți trebuie pe PC</a></li>
+<li><a href="#s2">AI în Studio: Assistant, MCP, Luau, mesh</a></li>
+<li><a href="#s3">Faci o hartă pas cu pas</a></li>
+<li><a href="#s4">Legi totul: scripturi, Remote Events, DataStore</a></li>
+<li><a href="#s5">Publici și „găzduiești”</a></li>
+<li><a href="#s6">Banii: Robux, DevEx, Creator Rewards</a></li>
+<li><a href="#s7">Siguranță și reguli</a></li>
+<li><a href="#s8">Mini-proiect complet: Colecționar de monede</a></li>
+<li><a href="#s9">Ce n-am putut confirma</a></li></ol></div>
+
+<div class="box en"><h3>English summary</h3><p>Roblox Studio is free on Windows and Mac (official minimum: Windows 10 / macOS 10.14, 3 GB RAM; recommended: Windows 11 / macOS 14+, 8 GB RAM, 1600×900+). Studio has a built-in AI Assistant (scripts, objects, materials, meshes) and a built-in MCP server so external AI agents can edit your open place. DevEx requires 30,000 Earned Robux, is at least 13 years old, and standard rate is 0.0038 USD per Earned Robux (USD 114 per 30,000). Roblox does not guarantee earnings. Switch to RO for the full guide and the example project with tested Luau logic.</p></div>
+
+<div class="ro" lang="ro">
+<section id="s1"><h2>1. Ce e Roblox Studio și ce îți trebuie pe PC</h2>
+<p>Roblox Studio este aplicația gratuită cu care creezi jocuri (numite „experiences”) pentru Roblox. Rulează pe Windows și Mac. Fiecare joc rulează pe ultima versiune a motorului, deci ține Studio actualizat.</p>
+<h3>Cerințe oficiale</h3>
+<div class="tw"><table><thead><tr><th></th><th>Minim</th><th>Recomandat</th></tr></thead><tbody>
+<tr><td>Sistem de operare</td><td>Windows 10 · macOS 10.14</td><td>Windows 11 · macOS 14+</td></tr>
+<tr><td>Memorie (RAM)</td><td>3 GB</td><td>8 GB</td></tr>
+<tr><td>Rezoluție</td><td>—</td><td>1600×900 sau mai mare</td></tr></tbody></table></div>
+<h3>Setup acasă vs. setup „profesionist”</h3>
+<p>Documentația oficială dă doar minimul și recomandatul de mai sus; nu definește un „setup profesionist”. Ce urmează sunt recomandări practice ale mele, nu cerințe Roblox:</p>
+<ul><li><strong>Acasă / hobby:</strong> un PC care îndeplinește „Recomandat”, cont Roblox, Studio și un singur monitor. E de ajuns ca să înveți și să publici primul joc.</li>
+<li><strong>Mai serios:</strong> mai multă memorie și un SSD fac Studio mai plăcut la hărți mari; un al doilea monitor (Studio + Output/AI). Cifre exacte de hardware n-am găsit oficial, deci nu le inventez.</li>
+<li><strong>Echipă:</strong> Studio are Team Create (editare în comun), iar proiectele pot sta într-un grup Roblox. Unii dezvoltatori folosesc și un editor extern cu unelte comunitare (de ex. Rojo + VS Code); sunt unelte neoficiale, optionale, pe care nu le acoperă acest ghid.</li></ul>
+<h3>Instalare, pe scurt</h3>
+<ol class="steps"><li>Descarcă Studio de pe pagina oficială (fișierul <code>RobloxStudio.exe</code> pe Windows, <code>RobloxStudio.dmg</code> pe Mac).</li><li>Rulează instalatorul, apoi „Launch Studio”.</li><li>Intră cu contul tău Roblox (dacă nu ai, creează-l pe roblox.com).</li><li>Setări: <code>Alt+S</code> pe Windows deschide Studio Settings (poți căuta „theme” pentru tema întunecată). Funcțiile noi apar în File ⟩ Beta Features.</li></ol>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/studio/setup" target="_blank" rel="noopener">Roblox Studio setup — cerințe, instalare, actualizări</a></li></ul></div></section>
+
+<section id="s2"><h2>2. AI în Studio: Assistant, MCP, Luau, mesh</h2>
+<p>Roblox are acum trei căi oficiale prin care AI te ajută. Ordinea de mai jos e de la cea mai simplă la cea mai avansată.</p>
+<h3>2.1 Assistant (în Studio)</h3>
+<p>Assistant este un ajutor AI din Studio: un model de limbaj legat de un sistem care poate acționa direct asupra jocului tău. Conform documentației poate: să răspundă la întrebări despre Roblox, să creeze și să modifice obiecte și scripturi, să insereze asset-uri din Creator Store, să explice cod selectat, să genereze materiale și să genereze mesh-uri 3D și modele procedurale.</p>
+<ul><li><strong>Cum îl deschizi:</strong> butonul <em>Assistant</em> din dreapta barei de sus (mezzanine), apoi scrii cererea. Poți redeschide conversații (istoricul e salvat în cloud, pe loc/place).</li>
+<li><strong>Cod Luau:</strong> îi ceri, de ex., „fă ca personajul să sară când atinge piesa asta”; Assistant arată scriptul și îl adaugă la obiectul selectat. Documentația avertizează că scriptul <em>poate să nu funcționeze perfect</em> — îl poți edita sau îi ceri să îl corecteze. Dacă ceri un RemoteEvent, poate crea de-odată LocalScript, Script și evenimentul.</li>
+<li><strong>Mesh 3D cu texturi:</strong> comanda <code>/generate_mesh</code> (text <em>sau</em> imagine de referință, nu ambele în aceeași cerere) sau o cerere în limbaj natural. Poți selecta un Part ca „cutie” de dimensiune, iar numărul maxim de triunghiuri e opțional (implicit 10.000 conform documentației).</li>
+<li><strong>Modele procedurale:</strong> <code>/generate_procedural_model</code>; documentația menționează o limită de 50 în fereastră glisantă de 24 de ore.</li>
+<li><strong>Materiale:</strong> restilizezi piese cu o variantă ușoară de Material Generator.</li>
+<li><strong>Segmentare:</strong> un model generat poate fi împărțit în maxim 8 părți ca să le schimbi separat.</li></ul>
+<div class="box"><h4>Exemple de cereri (scrise de mine, nu din documentație)</h4><ul>
+<li>„Creează un script care dă 10 puncte când un jucător atinge un Part numit Checkpoint și le arată în leaderstats.”</li>
+<li>„Explică-mi ce face scriptul selectat, rând cu rând, pentru un începător.”</li>
+<li>„/generate_mesh un felinar vechi din lemn, low-poly”</li></ul>
+<p>Regula de aur: citește codul înainte să îl rulezi și testează în Studio (F5). Nu lipi niciodată chei, parole sau token-uri în cererile către un AI.</p></div>
+<h3>2.2 MCP: lași un agent AI extern să lucreze în Studio</h3>
+<p>Studio are un <strong>server MCP încorporat</strong> (Model Context Protocol, standard deschis). Odată conectat, un client AI (aplicația ta de agent) poate explora jocul deschis, citi/edita scripturi, rula cod Luau, genera conținut și testa în play mode. Serverul rulează <em>local</em>, pe calculatorul tău, prin stdio.</p>
+<p>Unelte listate oficial includ, printre altele: citire/editare scripturi (<code>script_read</code>, <code>multi_edit</code>, <code>script_grep</code>), <code>execute_luau</code>, <code>generate_mesh</code>, <code>generate_material</code>, <code>generate_procedural_model</code>, <code>generate_animation</code>, <code>generate_avatar</code>, <code>search_asset</code>/<code>insert_asset</code>, <code>start_stop_play</code>, <code>get_console_output</code>, <code>screen_capture</code> și simulare de input (tastatură/mouse).</p>
+<ol class="steps"><li>Actualizează Studio la ultima versiune și instalează clientul tău MCP preferat.</li><li>În Studio: deschide Assistant ⟩ „…” ⟩ <em>Manage MCP Servers</em> ⟩ pornește <em>Enable Studio as MCP server</em>.</li><li>Alege „quick connect”, JSON sau comandă CLI, după ce acceptă clientul tău; repornește clientul.</li><li>Când se conectează, vezi un indicator verde cu numărul de clienți.</li></ol>
+<div class="box warn"><h4>Atenție</h4><p>Documentația spune că un client MCP poate citi și modifica conținutul <em>oricărui</em> place pe care îl poți deschide în Studio. Conectează doar clienți în care ai încredere și lucrează pe o copie a jocului. Serverul nu publică singur: <code>save_place</code> salvează, dar „nu publică niciodată”.</p></div>
+<h3>2.3 Alte generări (mesh, texturi, animații, avatar)</h3>
+<p>Din ce arată documentația citită azi: mesh texturat, material, model procedural, animație R15 și avatar R15 sunt generabile oficial din Assistant sau prin unelte MCP. Disponibilitatea pe țară/vârstă și eventuale limite pe cont (în afară de limita de 50 pentru modele procedurale) nu le-am verificat — vezi secțiunea 9.</p>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/assistant/guide" target="_blank" rel="noopener">Assistant for Studio</a></li><li><a href="https://create.roblox.com/docs/studio/mcp" target="_blank" rel="noopener">Connect to the Roblox Studio MCP server</a></li></ul></div></section>
+
+<section id="s3"><h2>3. Faci o hartă pas cu pas</h2>
+<figure><svg viewBox="0 0 720 150" role="img" aria-label="Fluxul unei hărți"><g font-size="13" text-anchor="middle" fill="#eef0f3">
+<rect x="10" y="40" width="120" height="60" rx="10" fill="#13161b" stroke="#2b3039"/><text x="70" y="66">1. Baseplate</text><text x="70" y="84" fill="#98a0ac" font-size="11.5">șablon + Spawn</text>
+<rect x="150" y="40" width="120" height="60" rx="10" fill="#13161b" stroke="#2b3039"/><text x="210" y="66">2. Terrain</text><text x="210" y="84" fill="#98a0ac" font-size="11.5">Generate / Fill</text>
+<rect x="290" y="40" width="120" height="60" rx="10" fill="#13161b" stroke="#2b3039"/><text x="350" y="66">3. Parts + asset</text><text x="350" y="84" fill="#98a0ac" font-size="11.5">obiecte, Toolbox</text>
+<rect x="430" y="40" width="120" height="60" rx="10" fill="#13161b" stroke="#2b3039"/><text x="490" y="66">4. Scripturi</text><text x="490" y="84" fill="#98a0ac" font-size="11.5">logică + Remote</text>
+<rect x="570" y="40" width="130" height="60" rx="10" fill="#13161b" stroke="#2b3039"/><text x="635" y="66">5. Test → Publish</text><text x="635" y="84" fill="#98a0ac" font-size="11.5">F5 / F8 → File</text></g>
+<g stroke="#7cc4ff" stroke-width="2" fill="none"><path d="M132 70h16"/><path d="M272 70h16"/><path d="M412 70h16"/><path d="M552 70h16"/></g></svg><figcaption>Fluxul recomandat pentru o hartă mică. Diagramă proprie.</figcaption></figure>
+<ol class="steps">
+<li><strong>Pornește de la un șablon.</strong> În Studio alege din „Open a Template” șablonul <em>Baseplate</em> (vine cu un SpawnLocation și o placă de bază). Mai sunt Platformer și Racing.</li>
+<li><strong>Terrain (relief).</strong> Terrain Editor poate genera și modela munți, ape, dealuri. Terenul e făcut din voxeli de 4×4×4 studs. Unelte oficiale: <em>Generate</em> (generare procedurală într-o regiune, tab-ul Create), <em>Fill</em> (umple sau înlocuiește material într-o regiune), plus import din heightmap/colormap (max. 4096×4096 px, .jpg/.png). Poți scrie și cod: <code>workspace.Terrain:FillBlock(CFrame.new(0,0,0), Vector3.new(4,4,4), Enum.Material.Grass)</code>. Materiale incluse: Grass, Sand, Rock, Snow, Water, Mud, Ice și altele.</li>
+<li><strong>Parts.</strong> Pui cuburi, sfere, pene (wedge), le redimensionezi, le colorezi, le fixezi cu <code>Anchored</code>. Pentru decor repetat, grupezi în Model.</li>
+<li><strong>Toolbox / Creator Store.</strong> Poți insera modele, audio, imagini gata făcute (inclusiv prin Assistant, care îți arată opțiuni înainte să le pună). Verifică ce inserezi: modelele luate din Store pot conține scripturi pe care nu le-ai scris. Verifică și drepturile (secțiunea 7).</li>
+<li><strong>Spawn.</strong> Mută <code>SpawnLocation</code> unde vrei să apară jucătorii. Fără el, jucătorul apare în jurul coordonatelor (0, 100, 0) la testare.</li>
+<li><strong>Scripturi.</strong> Adaugi logica (secțiunea 4). Pune scripturile de server în <code>ServerScriptService</code>, iar partea de interfață în LocalScript-uri.</li>
+<li><strong>Testează des.</strong> F5 (Test) începe cu avatarul tău; F8 (Run) fără avatar; Shift+F5 oprește. În Test poți comuta între Client și Server ca să vezi ambele lumi.</li></ol>
+<p>Idee de AI: scrie-i lui Assistant „generează o insulă mică cu un lac și 3 copaci” și apoi <em>ajustează manual</em>. Rezultatul AI e un punct de plecare, nu o hartă finală.</p>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/parts/terrain" target="_blank" rel="noopener">Environmental terrain</a></li><li><a href="https://create.roblox.com/docs/production/publishing/publish-experiences-and-places" target="_blank" rel="noopener">Create and publish games and places (șabloane)</a></li><li><a href="https://create.roblox.com/docs/studio/testing-modes" target="_blank" rel="noopener">Studio testing modes</a></li></ul></div></section>
+
+<section id="s4"><h2>4. Legi totul: scripturi, Remote Events, DataStore</h2>
+<p>Roblox e multiplayer prin definiție: există un <strong>server</strong> (adevărul) și mai mulți <strong>clienți</strong> (jucătorii). Codul de gameplay important stă pe server; interfața și input-ul pe client.</p>
+<figure><svg viewBox="0 0 720 220" role="img" aria-label="Diagramă client-server"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#7cc4ff"/></marker></defs>
+<rect x="20" y="40" width="190" height="120" rx="12" fill="#13161b" stroke="#2b3039"/><text x="115" y="70" fill="#eef0f3" font-size="15" text-anchor="middle" font-weight="700">Client (jucătorul)</text><text x="115" y="96" fill="#98a0ac" font-size="12.5" text-anchor="middle">LocalScript · UI · input</text><text x="115" y="118" fill="#98a0ac" font-size="12.5" text-anchor="middle">poate fi modificat de</text><text x="115" y="136" fill="#98a0ac" font-size="12.5" text-anchor="middle">un trișor → nu ai încredere</text>
+<rect x="510" y="40" width="190" height="120" rx="12" fill="#13161b" stroke="#2b3039"/><text x="605" y="70" fill="#eef0f3" font-size="15" text-anchor="middle" font-weight="700">Server</text><text x="605" y="96" fill="#98a0ac" font-size="12.5" text-anchor="middle">Script · scor · DataStore</text><text x="605" y="118" fill="#98a0ac" font-size="12.5" text-anchor="middle">adevărul jocului:</text><text x="605" y="136" fill="#98a0ac" font-size="12.5" text-anchor="middle">validează tot</text>
+<rect x="290" y="14" width="140" height="34" rx="9" fill="#0e1116" stroke="#7cc4ff"/><text x="360" y="36" fill="#7cc4ff" font-size="13" text-anchor="middle">RemoteEvent</text>
+<line x1="212" y1="85" x2="506" y2="85" stroke="#7cc4ff" stroke-width="2" marker-end="url(#a)"/><text x="360" y="78" fill="#c9ced6" font-size="12" text-anchor="middle">FireServer(...)  →  OnServerEvent</text>
+<line x1="508" y1="125" x2="214" y2="125" stroke="#3ddc97" stroke-width="2" marker-end="url(#a)"/><text x="360" y="145" fill="#c9ced6" font-size="12" text-anchor="middle">FireClient(player, ...)  →  OnClientEvent</text>
+<text x="360" y="200" fill="#98a0ac" font-size="12" text-anchor="middle">Serverul decide; clientul doar cere și afișează. (după Remote events and callbacks)</text></svg><figcaption>Diagramă proprie, făcută după documentația oficială. Nu este o captură din Studio.</figcaption></figure>
+<h3>Remote Events</h3>
+<p>Un <code>RemoteEvent</code> trimite un mesaj într-o singură direcție peste granița client–server. Îl pui în <code>ReplicatedStorage</code>, ca să-l vadă ambele părți.</p>
+<div class="tw"><table><thead><tr><th>Direcție</th><th>Cine trimite</th><th>Cine primește</th></tr></thead><tbody>
+<tr><td>Client → Server</td><td><code>RemoteEvent:FireServer(args)</code></td><td><code>OnServerEvent:Connect(function(player, args))</code></td></tr>
+<tr><td>Server → Client</td><td><code>RemoteEvent:FireClient(player, args)</code></td><td><code>OnClientEvent:Connect(function(args))</code></td></tr>
+<tr><td>Server → toți</td><td><code>RemoteEvent:FireAllClients(args)</code></td><td><code>OnClientEvent</code></td></tr></tbody></table></div>
+<p>Există și <code>RemoteFunction</code> (cerere + răspuns) și <code>UnreliableRemoteEvent</code> (date care se schimbă continuu). Clienții nu pot vorbi direct între ei; trec prin server. Principiul din documentație: serverul e sursa adevărului — de exemplu, dacă un jucător „bea o poțiune”, serverul verifică dacă o are cu adevărat. De aceea în exemplul nostru clientul <em>doar afișează</em> scorul.</p>
+<h3>DataStore (salvezi progresul)</h3>
+<ul><li>Se folosește doar din <strong>Script pe server</strong> (în LocalScript dă eroare).</li>
+<li>Un data store e ca un dicționar: cheie (de ex. <code>"User_" .. UserId</code>) → valoare.</li>
+<li>Apelurile pot eșua, deci le înfășori în <code>pcall</code>. În exemplul nostru, dacă încărcarea eșuează, <em>nu salvăm</em> peste datele vechi.</li>
+<li>În Studio, accesul la DataStore e oprit implicit. Îl pornești din File ⟩ Experience Settings ⟩ Security ⟩ <em>Enable Studio Access to API Services</em> — doar pe o versiune de test a jocului, pentru că Studio folosește aceleași data store-uri ca jocul live.</li>
+<li>Funcții: <code>GetAsync</code>, <code>SetAsync</code>, <code>UpdateAsync</code>, <code>IncrementAsync</code>, <code>RemoveAsync</code>.</li></ul>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/en-us/scripting/events/remote" target="_blank" rel="noopener">Remote events and callbacks</a></li><li><a href="https://create.roblox.com/docs/cloud-services/data-stores" target="_blank" rel="noopener">Data stores</a></li></ul></div></section>
+
+<section id="s5"><h2>5. Publici și „găzduiești”</h2>
+<p>La Roblox nu închiriezi un server: când publici, Roblox păstrează jocul în cloud și îl rulează pentru jucători. Documentația pe care am citit-o spune că la publicare „Roblox stochează data model-ul place-ului de start ca fișier .rbxl în cloud” și îl leagă de contul tău. Nu am găsit într-o pagină oficială citită azi o afirmație explicită despre „servere gratuite”, deci nu o prezint ca fapt (vezi secțiunea 9).</p>
+
+<ol class="steps"><li><strong>File ⟩ Publish.</strong> Se deschide fereastra „Game details”.</li><li>Completează: icon și thumbnail, <em>Name</em>, <em>Description</em>, <em>Genre</em> (Promotional Text e opțional/beta).</li><li>Apasă <em>Save</em>: jocul primește un UniverseID.</li><li><strong>Privat implicit:</strong> un joc nou e accesibil doar ție, celor cu drept de Edit și membrilor de grup cu rolul potrivit. Îl faci public când ești gata și alegi publicul țintă.</li><li><strong>Testeri timpurii:</strong> poți invita până la 10 prieteni de vârstă apropiată să preia previzualizarea înainte de lansare (regulile pe vârste sunt în tabelul din documentație).</li><li><strong>Testare:</strong> înainte să faci public, testează în modurile Studio (F5/F8) și, dacă ai multiplayer, în sesiuni cu mai mulți jucători.</li></ol>
+<p>Titlul, descrierea, icon-ul și thumbnail-urile trebuie să respecte Community Standards și să reprezinte corect jocul. Poți avea mai multe „places” într-un joc (hărți diferite, conectate prin teleport).</p>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/production/publishing/publish-experiences-and-places" target="_blank" rel="noopener">Create and publish games and places</a></li><li><a href="https://create.roblox.com/docs/studio/testing-modes" target="_blank" rel="noopener">Studio testing modes</a></li></ul></div></section>
+
+<section id="s6"><h2>6. Banii: Robux, DevEx, Creator Rewards</h2>
+<div class="box warn"><h3>Avertisment important</h3><p>Pagina oficială de monetizare spune explicit că aplicarea tehnicilor de acolo „nu garantează” că vei monetiza eficient și că nu trebuie să ai ținte financiare ca să te distrezi creând. Nu există în documentația citită vreo cifră de „venit mediu”, deci nu dau una. <strong>Tratează banii ca pe un bonus posibil, nu ca pe un plan.</strong></p></div>
+<figure><svg viewBox="0 0 720 130" role="img" aria-label="De la joc la bani reali"><g font-size="13" text-anchor="middle" fill="#eef0f3">
+<rect x="10" y="30" width="150" height="64" rx="10" fill="#13161b" stroke="#2b3039"/><text x="85" y="58">Jucători cheltuiesc</text><text x="85" y="76" fill="#98a0ac" font-size="11.5">pase, produse, abonamente</text>
+<rect x="190" y="30" width="150" height="64" rx="10" fill="#13161b" stroke="#2b3039"/><text x="265" y="58">Earned Robux</text><text x="265" y="76" fill="#98a0ac" font-size="11.5">doar ce contează oficial</text>
+<rect x="370" y="30" width="150" height="64" rx="10" fill="#13161b" stroke="#2b3039"/><text x="445" y="58">DevEx</text><text x="445" y="76" fill="#98a0ac" font-size="11.5">min. 30.000, o dată/lună</text>
+<rect x="550" y="30" width="150" height="64" rx="10" fill="#13161b" stroke="#2b3039"/><text x="625" y="58">Bani în cont</text><text x="625" y="76" fill="#98a0ac" font-size="11.5">după verificare + taxe</text></g>
+<g stroke="#7cc4ff" stroke-width="2"><path d="M162 62h26"/><path d="M342 62h26"/><path d="M522 62h26"/></g></svg><figcaption>Schemă simplificată după pagina DevEx. Diagramă proprie.</figcaption></figure>
+<h3>6.1 Cum câștigi Robux (Earned Robux)</h3>
+<p>Doar <strong>Earned Robux</strong> pot fi schimbați în bani reali. Oficial includ, între altele: vânzări de pase, developer products și abonamente în joc; servere private plătite; acces plătit; reclame în joc; modele/plugin-uri vândute pe Creator Store; articole de avatar vândute în Marketplace; recompense Creator Rewards.</p>
+<p><strong>Nu</strong> sunt Earned Robux: Robux cumpărați direct, alocația lunară din abonament, trading/revânzare de obiecte, Robux primiți prin transfer, carduri cadou, pase vândute pentru jocuri-șablon fără vizite reale, conținut moderat pentru încălcări. Roblox decide la discreția sa ce se califică.</p>
+<h3>6.2 Developer Exchange (DevEx)</h3>
+<div class="tw"><table><thead><tr><th>Element</th><th>Ce spune pagina oficială</th></tr></thead><tbody>
+<tr><td>Rata standard</td><td>0,0038 USD per Earned Robux → <strong>114 USD la 30.000 Earned Robux</strong></td></tr>
+<tr><td>Rata veche</td><td>0,0035 (105 USD la 30.000) pentru solduri câștigate înainte de 5 septembrie 2025, ora 10:00 PT; se plătesc primele, la rata veche</td></tr>
+<tr><td>Rata 18+ SUA</td><td>0,0054 pentru anumite achiziții (developer products, pase, abonamente, servere private) de la jucători din SUA care și-au verificat vârsta de minim 18 ani</td></tr>
+<tr><td>Minim</td><td>30.000 Earned Robux în cont</td></tr>
+<tr><td>Eligibilitate</td><td>minim 13 ani, e-mail verificat de Roblox, cont în portalul DevEx, formular fiscal W-9 (contribuabili SUA) sau W-8 (non-SUA), respectarea permanentă a ToS și Community Standards</td></tr>
+<tr><td>Frecvență</td><td>o cerere finalizată pe lună calendaristică</td></tr>
+<tr><td>Timp de procesare</td><td>aprox. 10 zile lucrătoare prima dată, aprox. 5 pentru cei care au mai încasat; fără weekend/sărbători; plus timpul băncii</td></tr>
+<tr><td>Anulare</td><td>după trimitere, Roblox nu poate anula cererea</td></tr></tbody></table></div>
+<p>Exemplu de calcul simplu (doar aritmetică din rata oficială): 60.000 Earned Robux × 0,0038 = <strong>228 USD</strong>, înainte de orice taxe sau comisioane ale plății. Cum se convertesc dolarii în lei și ce taxe se rețin în România <strong>nu am putut confirma</strong> din paginile citite; depinde de formularul fiscal, de bancă și de situația ta fiscală. Pagina DevEx trimite la „Tax and DevEx Portal (Tipalti) Information” — citește-o și, dacă e cazul, întreabă un contabil. Folosește numele legal în formular.</p>
+<h3>6.3 Creator Rewards (și ce a devenit „Premium payouts”)</h3>
+<p>Programul vechi „Engagement-Based Payouts” (plata după timpul petrecut de membrii Premium) este, conform paginii oficiale, <strong>depreciat din 24 iulie 2025</strong> și înlocuit de <strong>Creator Rewards</strong>. Pe scurt, conform paginii Creator Rewards:</p>
+<ul><li><strong>Daily Engagement:</strong> 5 Robux pe zi pentru fiecare „Active Spender” (utilizator care a cheltuit cel puțin 9,99 USD pe Roblox în ultimele 60 de zile) care petrece 10+ minute în jocul tău, dacă jocul tău e printre primele trei pe care le lansează în ziua aceea.</li>
+<li><strong>Audience Expansion:</strong> 35% din primii 100 USD de achiziții calificate ale unui utilizator nou sau reactivat atribuit ție, în primele 60 de zile, cu condiții (inclusiv 10+ minute jucate și medie de 100+ utilizatori activi pe zi în următoarele 60 de zile).</li>
+<li>Recompensele sunt în Earned Robux, cu <strong>60 de zile de așteptare</strong>; DevEx se aplică și lor.</li></ul>
+<h3>6.4 Reguli de monetizare, pe scurt</h3>
+<ul><li>Roblox nu salvează automat produsele/achizițiile tale; trebuie să le salvezi tu (DataStore sau serviciu extern).</li>
+<li>Jucătorii dau dislike jocurilor cu monetizare care nu le place; mecanicile de tip „așteaptă sau plătește” sunt descrise ca nepopulare pe Roblox.</li>
+<li>Pentru mecanici bazate pe noroc trebuie transparență și folosire responsabilă.</li>
+<li>La Premium: nu face din abonament o condiție ca să te joci, nu promite Robux pe care nu îi controlezi și nu da avantaje tactice doar membrilor Premium.</li>
+<li>Instrumente oficiale: pase, developer products, abonamente, servere private plătite, acces plătit, reclame imersive, Roblox Plus, prețuri gestionate.</li></ul>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener">Roblox Developer Exchange Program</a></li><li><a href="https://create.roblox.com/docs/en-us/creator-rewards" target="_blank" rel="noopener">Creator Rewards</a></li><li><a href="https://create.roblox.com/docs/production/monetization/engagement-based-payouts" target="_blank" rel="noopener">Engagement-based payouts (depreciat)</a></li><li><a href="https://create.roblox.com/docs/production/monetization" target="_blank" rel="noopener">Monetization</a></li></ul></div></section>
+
+<section id="s7"><h2>7. Siguranță și reguli</h2>
+<ul><li><strong>Termeni:</strong> dacă folosești Studio, Creator Store sau Creator Hub se aplică și Creator Terms, peste Terms of Use (versiunea văzută: în vigoare din 1 noiembrie 2026). Când publici conținut (UGC), îi dai lui Roblox o licență pentru a-l afișa și a-l opera.</li>
+<li><strong>Minori:</strong> sub 18 ani, contul se creează împreună cu un părinte/tutore care acceptă termenii. DevEx cere minim 13 ani. Pentru testeri timpurii există reguli pe vârste (secțiunea 5).</li>
+<li><strong>Copyright și mărci:</strong> Community Standards cer să respecți drepturile de proprietate intelectuală; Roblox poate șterge sau arhiva asset-uri suspecte. Nu folosi muzică, texturi, personaje sau nume de mărci fără drept. Un asset din Creator Store nu e automat „sigur” pentru orice utilizare — citește licența lui.</li>
+<li><strong>Siguranță copii și conduită:</strong> exploatarea minorilor, hărțuirea, discriminarea, amenințările, conținutul extremist și multe altele sunt interzise; încălcările duc la acțiuni asupra conținutului și contului. La DevEx, încălcările pot duce la suspendare din program.</li>
+<li><strong>Metadate:</strong> titlu, descriere, icon și thumbnail trebuie să fie adecvate unui public larg și să nu înșele.</li>
+<li><strong>Reclamă:</strong> promovarea unui brand contra compensație intră sub Advertising Standards.</li>
+<li><strong>Moderare:</strong> conținutul moderat nu contează ca Earned Robux. Și Roblox poate acționa proactiv.</li>
+<li><strong>Igienă tehnică:</strong> nu lăsa chei sau parole în scripturi; nu avea încredere în ce trimite clientul; verifică scripturile din modelele luate din Store.</li></ul>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://about.roblox.com/community-standards" target="_blank" rel="noopener">Roblox Community Standards</a></li><li><a href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" target="_blank" rel="noopener">Roblox Terms of Use (include Creator Terms)</a></li><li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener">DevEx (eligibilitate, conformitate)</a></li></ul></div></section>
+
+<section id="s8"><h2>8. Mini-proiect complet: „Colecționar de monede”</h2>
+<p>Un joc mic: 20 de monede (bronz, argint, aur) în cerc în jurul punctului de start. Le colectezi, scorul apare sus, reapar după 5 secunde și monedele tale se salvează între sesiuni. Folosește tot ce am discutat: script de server, RemoteEvent, DataStore, logică testabilă.</p>
+<div class="box ok"><h4>Ce am testat și ce nu</h4><p>✔ <code>CoinLogic</code> (logica pură) și testele ei au rulat cu <strong>Luau CLI: 5 din 5 trec</strong>. În timpul testării un test a picat din cauza preciziei numerelor zecimale (10,2−10 nu e exact 0,2), așa că testul folosește acum 10,25. ✔ Celelalte două scripturi trec de parsarea sintaxei Luau. ✘ <strong>Nu le-am rulat în Roblox Studio</strong>: dacă dă eroare, copiază mesajul din Output și cere-i lui Assistant să te ajute.</p></div>
+<h3>Pași</h3>
+<ol class="steps">
+<li>Studio ⟩ New ⟩ <em>Baseplate</em>. Salvează/publică o dată (File ⟩ Save to Roblox) ca să poți testa DataStore.</li>
+<li>În <code>ReplicatedStorage</code> creează un <strong>ModuleScript</strong> numit <code>CoinLogic</code> și lipește codul 1.</li>
+<li>În <code>ReplicatedStorage</code> creează un <strong>RemoteEvent</strong> numit <code>CoinUpdate</code>.</li>
+<li>În <code>ServerScriptService</code> creează un <strong>Script</strong> numit <code>CoinGame</code> și lipește codul 2.</li>
+<li>În <code>StarterPlayer ⟩ StarterPlayerScripts</code> creează un <strong>LocalScript</strong> numit <code>CoinHud</code> și lipește codul 3.</li>
+<li>În <code>ServerScriptService</code> creează un Script numit <code>CoinLogicSpec</code> cu codul 4 (teste). Rulează cu Run (F8): în Output trebuie să vezi 5 × PASS.</li>
+<li>Pentru salvare: File ⟩ Experience Settings ⟩ Security ⟩ <em>Enable Studio Access to API Services</em> — doar pe un joc de test.</li>
+<li>Apasă F5 și atinge monedele. Oprește, pornește din nou: scorul trebuie să se păstreze.</li></ol>
+<h3>Cod 1 — ReplicatedStorage/CoinLogic (ModuleScript)</h3><pre><code>-- ModuleScript: ReplicatedStorage/CoinLogic
+-- Logica pura (fara Instance-uri), ca sa poata fi testata usor.
+local CoinLogic = {}
+
+CoinLogic.MAX_COINS = 1000000
+CoinLogic.COOLDOWN_SECONDS = 0.2
+CoinLogic.COIN_VALUES = {
+	Bronze = 1,
+	Silver = 5,
+	Gold = 20,
+}
+
+-- Valoarea unei monede dupa tip; tip necunoscut = 0
+function CoinLogic.valueOf(kind)
+	return CoinLogic.COIN_VALUES[kind] or 0
+end
+
+-- Previne dublu-colectarea la atingeri foarte apropiate
+function CoinLogic.canCollect(lastTime, now)
+	return lastTime == nil or (now - lastTime) &gt;= CoinLogic.COOLDOWN_SECONDS
+end
+
+-- Aduna monede, cu plafon; sume invalide se ignora
+function CoinLogic.addCoins(current, amount)
+	if type(amount) ~= "number" or amount ~= amount or amount &lt;= 0 then
+		return current
+	end
+	return math.min(current + amount, CoinLogic.MAX_COINS)
+end
+
+-- Curata ce vine din DataStore (poate fi nil, text, negativ, NaN etc.)
+function CoinLogic.sanitizeSaved(value)
+	if type(value) ~= "number" or value ~= value or value &lt; 0 then
+		return 0
+	end
+	return math.min(math.floor(value), CoinLogic.MAX_COINS)
+end
+
+return CoinLogic
+</code></pre>
+<h3>Cod 2 — ServerScriptService/CoinGame (Script)</h3><pre><code>-- Script (server): ServerScriptService/CoinGame
+-- Face harta mica de monede, tine scorul pe server si il salveaza in DataStore.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local DataStoreService = game:GetService("DataStoreService")
+
+local CoinLogic = require(ReplicatedStorage:WaitForChild("CoinLogic"))
+local coinUpdate = ReplicatedStorage:WaitForChild("CoinUpdate") -- RemoteEvent
+
+local store = DataStoreService:GetDataStore("PlayerCoins_v1")
+local RESPAWN_SECONDS = 5
+local lastCollect = {} -- [Player] = os.clock() la ultima colectare
+local canSave = {} -- [Player] = true doar daca incarcarea a reusit
+
+local function keyFor(player)
+	return "User_" .. player.UserId
+end
+
+-- 1) Monede generate din script (in cerc, in jurul lui 0,0,0)
+local coinsFolder = Instance.new("Folder")
+coinsFolder.Name = "Coins"
+coinsFolder.Parent = workspace
+
+local KINDS = { "Bronze", "Bronze", "Bronze", "Silver", "Gold" }
+local COLORS = {
+	Bronze = Color3.fromRGB(205, 127, 50),
+	Silver = Color3.fromRGB(200, 200, 210),
+	Gold = Color3.fromRGB(255, 200, 40),
+}
+
+local function onCoinTouched(coin, hit)
+	local player = Players:GetPlayerFromCharacter(hit.Parent)
+	if not player or not coin:GetAttribute("Active") then
+		return
+	end
+	local now = os.clock()
+	if not CoinLogic.canCollect(lastCollect[player], now) then
+		return
+	end
+	lastCollect[player] = now
+
+	coin:SetAttribute("Active", false)
+	coin.Transparency = 1
+	local value = CoinLogic.valueOf(coin:GetAttribute("Kind"))
+	local stat = player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Coins")
+	if stat then
+		stat.Value = CoinLogic.addCoins(stat.Value, value)
+		coinUpdate:FireClient(player, stat.Value, value) -- doar pentru afisare
+	end
+
+	task.delay(RESPAWN_SECONDS, function()
+		coin.Transparency = 0
+		coin:SetAttribute("Active", true)
+	end)
+end
+
+for i = 1, 20 do
+	local angle = (i / 20) * math.pi * 2
+	local kind = KINDS[(i - 1) % #KINDS + 1]
+	local coin = Instance.new("Part")
+	coin.Name = "Coin"
+	coin.Shape = Enum.PartType.Ball
+	coin.Size = Vector3.new(2, 2, 2)
+	coin.Anchored = true
+	coin.CanCollide = false
+	coin.Color = COLORS[kind]
+	coin.Material = Enum.Material.Metal
+	coin.Position = Vector3.new(math.cos(angle) * 20, 3, math.sin(angle) * 20)
+	coin:SetAttribute("Kind", kind)
+	coin:SetAttribute("Active", true)
+	coin.Touched:Connect(function(hit)
+		onCoinTouched(coin, hit)
+	end)
+	coin.Parent = coinsFolder
+end
+
+-- 2) Incarcare / salvare
+local function onPlayerAdded(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Parent = leaderstats
+	leaderstats.Parent = player
+
+	local ok, saved = pcall(function()
+		return store:GetAsync(keyFor(player))
+	end)
+	if ok then
+		coins.Value = CoinLogic.sanitizeSaved(saved)
+		canSave[player] = true
+		coinUpdate:FireClient(player, coins.Value, 0)
+	else
+		warn("Nu am putut incarca datele pentru " .. player.Name .. ": " .. tostring(saved))
+		-- NU salvam peste datele vechi daca incarcarea a esuat
+	end
+end
+
+local function savePlayer(player)
+	if not canSave[player] then
+		return
+	end
+	local stat = player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Coins")
+	if not stat then
+		return
+	end
+	local ok, err = pcall(function()
+		store:UpdateAsync(keyFor(player), function()
+			return stat.Value
+		end)
+	end)
+	if not ok then
+		warn("Salvare esuata pentru " .. player.Name .. ": " .. tostring(err))
+	end
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+for _, player in Players:GetPlayers() do
+	task.spawn(onPlayerAdded, player)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	savePlayer(player)
+	lastCollect[player] = nil
+	canSave[player] = nil
+end)
+
+game:BindToClose(function()
+	for _, player in Players:GetPlayers() do
+		savePlayer(player)
+	end
+end)
+</code></pre>
+<h3>Cod 3 — StarterPlayerScripts/CoinHud (LocalScript)</h3><pre><code>-- LocalScript: StarterPlayer/StarterPlayerScripts/CoinHud
+-- Doar afisare. Serverul decide scorul; clientul nu poate "da" monede.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local coinUpdate = ReplicatedStorage:WaitForChild("CoinUpdate")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "CoinHud"
+gui.ResetOnSpawn = false
+gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(0, 260, 0, 50)
+label.Position = UDim2.new(0.5, -130, 0, 12)
+label.BackgroundTransparency = 0.4
+label.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+label.TextColor3 = Color3.fromRGB(255, 220, 90)
+label.TextScaled = true
+label.Font = Enum.Font.GothamBold
+label.Text = "Monede: 0"
+label.Parent = gui
+
+coinUpdate.OnClientEvent:Connect(function(total, gained)
+	label.Text = "Monede: " .. total .. (gained &gt; 0 and ("  (+" .. gained .. ")") or "")
+end)
+</code></pre>
+<h3>Cod 4 — teste (Script)</h3><pre><code>-- Teste pentru CoinLogic. In Studio: pune intr-un Script in ServerScriptService si
+-- da Run (F8); rezultatul apare in Output. Pe PC cu Luau CLI: luau CoinLogic.spec.lua
+local CoinLogic = require(game:GetService("ReplicatedStorage").CoinLogic)
+
+local passed, failed = 0, 0
+local function test(name, fn)
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print("PASS  " .. name)
+	else
+		failed += 1
+		print("FAIL  " .. name .. " -&gt; " .. tostring(err))
+	end
+end
+
+test("valoarea monedelor", function()
+	assert(CoinLogic.valueOf("Bronze") == 1)
+	assert(CoinLogic.valueOf("Silver") == 5)
+	assert(CoinLogic.valueOf("Gold") == 20)
+	assert(CoinLogic.valueOf("Necunoscut") == 0)
+	assert(CoinLogic.valueOf(nil) == 0)
+end)
+
+test("cooldown colectare", function()
+	assert(CoinLogic.canCollect(nil, 10) == true)
+	assert(CoinLogic.canCollect(10, 10.1) == false)
+	assert(CoinLogic.canCollect(10, 10.25) == true)
+end)
+
+test("addCoins aduna si respecta plafonul", function()
+	assert(CoinLogic.addCoins(0, 5) == 5)
+	assert(CoinLogic.addCoins(CoinLogic.MAX_COINS - 1, 20) == CoinLogic.MAX_COINS)
+end)
+
+test("addCoins ignora sume invalide", function()
+	assert(CoinLogic.addCoins(7, -3) == 7)
+	assert(CoinLogic.addCoins(7, 0) == 7)
+	assert(CoinLogic.addCoins(7, 0 / 0) == 7)
+	assert(CoinLogic.addCoins(7, "10") == 7)
+end)
+
+test("sanitizeSaved curata date corupte", function()
+	assert(CoinLogic.sanitizeSaved(nil) == 0)
+	assert(CoinLogic.sanitizeSaved("abc") == 0)
+	assert(CoinLogic.sanitizeSaved(-5) == 0)
+	assert(CoinLogic.sanitizeSaved(0 / 0) == 0)
+	assert(CoinLogic.sanitizeSaved(12.9) == 12)
+	assert(CoinLogic.sanitizeSaved(10 ^ 12) == CoinLogic.MAX_COINS)
+end)
+
+print(("Rezultat: %d trecute, %d picate"):format(passed, failed))
+assert(failed == 0, "Exista teste picate")
+</code></pre>
+<h3>Cum e legat totul</h3>
+<ul><li>Clientul nu poate „da” monede: doar primește de la server <code>(total, câștigat)</code> prin <code>CoinUpdate</code>.</li>
+<li>Serverul verifică cooldown-ul, tipul monedei și plafonul (<code>CoinLogic</code>), și salvează cu <code>pcall</code> + <code>UpdateAsync</code>.</li>
+<li>Dacă încărcarea din DataStore eșuează, jucătorul nu primește salvare automată peste datele vechi.</li>
+<li>Idei de extindere: pase/produse (secțiunea 6), un clasament, sunete, moneda „bonus” generată cu <code>/generate_mesh</code>.</li></ul>
+<p>Codul e și pe GitHub, în <a href="https://github.com/LucianCeusanRo/lucian-ceusan-site/tree/main/tutoriale/roblox-coin-collector" target="_blank" rel="noopener">tutoriale/roblox-coin-collector</a>.</p>
+<div class="src"><h4>Surse oficiale (deschise 22.12.2026)</h4><ul><li><a href="https://create.roblox.com/docs/cloud-services/data-stores" target="_blank" rel="noopener">Data stores</a></li><li><a href="https://create.roblox.com/docs/en-us/scripting/events/remote" target="_blank" rel="noopener">Remote events and callbacks</a></li><li><a href="https://create.roblox.com/docs/studio/testing-modes" target="_blank" rel="noopener">Studio testing modes</a></li></ul></div></section>
+
+<section id="s9"><h2>9. Ce n-am putut confirma</h2>
+<div class="box warn"><ul>
+<li>Capturi reale din Studio: nu am (nu am Studio pe mașina unde am scris ghidul). Sunt diagrame proprii.</li>
+<li>Scripturile cu obiecte Roblox din secțiunea 8 nu au fost rulate în Studio.</li>
+<li>O afirmație oficială explicită că „serverele sunt gratuite”: nu am găsit-o în paginile citite, de aceea nu o susțin.</li>
+<li>Comisioane procentuale ale Roblox pe vânzări (Marketplace, pase etc.): nu le-am deschis, deci nu dau procente.</li>
+<li>Taxele concrete pentru un creator din România și conversia în lei: neconfirmate; vezi pagina oficială de taxe DevEx (nedeschisă).</li>
+<li>Limite de utilizare ale Assistant în afară de cea de 50 de modele procedurale/24 h, disponibilitate pe țări și vârstă: neverificate.</li>
+<li>Cerințe hardware „profesionale” oficiale: nu există în documentația citită.</li>
+<li>Roblox schimbă documentația des. Ce e scris aici e valabil la 22.12.2026.</li></ul></div></section>
+</div>
+</div></main>
+<footer><div class="wrap"><p><span class="en">Written by Lucian Ceușan, a beginner learning to program. Guides are built from official documentation and AI-assisted coding; each one lists what was and was not verified.</span><span class="ro" lang="ro">Scris de Lucian Ceușan, începător în programare. Ghidurile sunt construite din documentația oficială și cu cod asistat de AI; fiecare spune clar ce a fost și ce nu a fost verificat.</span></p><p><a href="/">← <span class="en">Portfolio</span><span class="ro" lang="ro">Portofoliu</span></a> · <a href="/tutoriale"><span class="en">All tutorials</span><span class="ro" lang="ro">Toate tutorialele</span></a> · <a href="https://github.com/LucianCeusanRo/lucian-ceusan-site/tree/main/tutoriale/roblox-coin-collector" target="_blank" rel="noopener"><span class="en">Example code on GitHub</span><span class="ro" lang="ro">Cod exemplu pe GitHub</span></a></p></div></footer><script>(function(){var d=document,root=d.documentElement;
+function setLang(l,save){root.setAttribute('data-lang',l);root.lang=l;d.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});if(save)try{localStorage.setItem('lang',l)}catch(e){}var u=new URL(location.href);if(l==='ro')u.searchParams.set('lang','ro');else u.searchParams.delete('lang');history.replaceState(null,'',u)}
+var q=new URLSearchParams(location.search).get('lang'),st=null;try{st=localStorage.getItem('lang')}catch(e){}
+setLang(q==='ro'||q==='en'?q:(st||((navigator.language||'').toLowerCase().indexOf('en')===0?'en':'ro')),false);
+d.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true)})});
+var m=d.getElementById('menu'),bg=d.querySelector('.burger');bg.addEventListener('click',function(){var o=!m.classList.contains('open');m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))m.classList.remove('open')});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('open')});
+})();</script></body></html>
