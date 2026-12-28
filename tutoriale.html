@@ -20,12 +20,12 @@ a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .navin{display:flex;align-items:center;gap:14px;height:60px;max-width:1040px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-weight:700}.brand .mk{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7cc4ff,#3b82f6);color:#06101c;font-size:13px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--tx);font-weight:700}.brand .mk{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7cc4ff,#3b82f6);color:#06101c;font-size:13px}
 .menu{margin-left:auto}.menu ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.menu a{display:block;color:var(--mu);font-size:14px;padding:7px 10px;border-radius:9px}.menu a:hover{color:var(--tx);background:rgba(255,255,255,.05);text-decoration:none}.menu a[aria-current=page]{color:var(--tx);background:rgba(124,196,255,.12);box-shadow:inset 0 0 0 1px rgba(124,196,255,.25)}
-.lang button{background:none;border:1px solid var(--line2);color:var(--mu);padding:4px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}.lang button[aria-pressed=true]{color:var(--tx);border-color:var(--ac)}
+.menu a{white-space:nowrap;display:block;color:var(--mu);font-size:14px;padding:7px 10px;border-radius:9px}.menu a:hover{color:var(--tx);background:rgba(255,255,255,.05);text-decoration:none}.menu a[aria-current=page]{color:var(--tx);background:rgba(124,196,255,.12);box-shadow:inset 0 0 0 1px rgba(124,196,255,.25)}
+.lang{display:flex;gap:4px}.lang button{background:none;border:1px solid var(--line2);color:var(--mu);padding:4px 9px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}.lang button[aria-pressed=true]{color:var(--tx);border-color:var(--ac)}
 .burger{display:none;background:none;border:1px solid var(--line2);border-radius:9px;width:40px;height:36px;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:4px}.burger span{display:block;width:18px;height:2px;background:var(--tx);border-radius:2px}
-@media(max-width:760px){.burger{display:flex;margin-left:auto}.lang{order:3}.menu{position:fixed;top:60px;left:0;right:0;background:#0a0b0d;border-bottom:1px solid var(--line);padding:10px 20px 18px;display:none;margin:0}.menu.open{display:block}.menu ul{flex-direction:column}.menu a{font-size:18px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0}}
+@media(max-width:1240px){.burger{display:flex;margin-left:auto}.lang{order:3}.menu{position:fixed;top:60px;left:0;right:0;background:#0a0b0d;border-bottom:1px solid var(--line);padding:10px 20px 18px;display:none;margin:0}.menu.open{display:block}.menu ul{flex-direction:column}.menu a{font-size:18px;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0}}
 .hero{padding:44px 0 10px}.kick{color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 14px}
 .lead{color:var(--tx2);font-size:18px}
@@ -52,6 +52,10 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 50px;colo
 <nav id="menu" class="menu" aria-label="Primary"><ul>
 <li><a href="/"><span class="en">Home</span><span class="ro" lang="ro">Acasă</span></a></li>
 <li><a href="/#projects"><span class="en">Projects</span><span class="ro" lang="ro">Proiecte</span></a></li>
+<li><a href="/minutul-educativ"><span class="en">Minutul educativ</span><span class="ro" lang="ro">Minutul educativ</span></a></li>
+<li><a href="/rezolvari-cyber"><span class="en">Cyber fixes</span><span class="ro" lang="ro">Rezolvări cyber</span></a></li>
+<li><a href="/#p-rootfold"><span class="en">Rootfold</span><span class="ro" lang="ro">Rootfold</span></a></li>
+<li><a href="/#notes"><span class="en">Networking tips</span><span class="ro" lang="ro">Tips networking</span></a></li>
 <li><a href="/tutoriale" aria-current="page"><span class="en">Tutorials</span><span class="ro" lang="ro">Tutoriale</span></a></li>
 <li><a href="https://github.com/LucianCeusanRo" target="_blank" rel="noopener">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/lucian-ceusan-7a9179210" target="_blank" rel="noopener">LinkedIn</a></li>
