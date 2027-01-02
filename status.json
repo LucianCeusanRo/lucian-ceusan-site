@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T11:37:39Z",
- "overall": "ok",
- "red": 0,
+ "updated": "2027-01-02T00:52:12Z",
+ "overall": "degraded",
+ "red": 1,
  "demos": [
   {
    "id": "site",
@@ -10,7 +10,7 @@
    "repo": "lucian-ceusan-site",
    "state": "up",
    "code": 200,
-   "ms": 230,
+   "ms": 146,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -20,7 +20,7 @@
    "repo": "rust-ro",
    "state": "up",
    "code": 200,
-   "ms": 248,
+   "ms": 161,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -30,7 +30,7 @@
    "repo": "sts-grila",
    "state": "up",
    "code": 200,
-   "ms": 716,
+   "ms": 473,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -40,7 +40,7 @@
    "repo": "lspilot",
    "state": "up",
    "code": 200,
-   "ms": 215,
+   "ms": 182,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -50,7 +50,7 @@
    "repo": "safevibe",
    "state": "up",
    "code": 200,
-   "ms": 223,
+   "ms": 157,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -60,7 +60,7 @@
    "repo": "rootfold",
    "state": "up",
    "code": 200,
-   "ms": 90,
+   "ms": 255,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -70,7 +70,7 @@
    "repo": "moodle-kb",
    "state": "up",
    "code": 200,
-   "ms": 273,
+   "ms": 167,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -80,7 +80,7 @@
    "repo": "ecom-radar",
    "state": "up",
    "code": 200,
-   "ms": 252,
+   "ms": 158,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -90,7 +90,7 @@
    "repo": "betting-tips-dashboard",
    "state": "up",
    "code": 200,
-   "ms": 87,
+   "ms": 167,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -100,7 +100,7 @@
    "repo": "ccna-packet-tracer-labs",
    "state": "up",
    "code": 200,
-   "ms": 98,
+   "ms": 163,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -110,7 +110,7 @@
    "repo": "pc-pret",
    "state": "up",
    "code": 200,
-   "ms": 193,
+   "ms": 183,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -120,7 +120,7 @@
    "repo": "stream-clipper",
    "state": "up",
    "code": 200,
-   "ms": 126,
+   "ms": 98,
    "since": "2026-11-26T11:08:18Z"
   },
   {
@@ -130,7 +130,7 @@
    "repo": null,
    "state": "up",
    "code": 200,
-   "ms": 518,
+   "ms": 522,
    "since": "2026-11-26T11:08:18Z"
   }
  ],
@@ -256,13 +256,13 @@
   {
    "repo": "lucian-ceusan-site",
    "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site",
-   "state": "ok",
+   "state": "fail",
    "workflows": [
     {
      "name": "Status monitor",
-     "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/53079571417",
-     "at": "2027-01-01T03:03:11Z"
+     "conclusion": "failure",
+     "url": "https://github.com/LucianCeusanRo/lucian-ceusan-site/actions/runs/53187496724",
+     "at": "2027-01-01T19:25:11Z"
     },
     {
      "name": "Quality",
@@ -283,7 +283,7 @@
      "at": "2026-12-27T09:26:04Z"
     }
    ],
-   "since": "2026-12-06T10:21:23Z"
+   "since": "2027-01-02T00:52:12Z"
   },
   {
    "repo": "minutul-educativ",
@@ -326,8 +326,8 @@
     {
      "name": "Snapshot and deploy",
      "conclusion": "success",
-     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/52964503182",
-     "at": "2026-12-31T12:41:45Z"
+     "url": "https://github.com/LucianCeusanRo/pc-pret/actions/runs/53141450621",
+     "at": "2027-01-01T13:12:44Z"
     },
     {
      "name": "Quality",
